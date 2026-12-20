@@ -29,5 +29,6 @@ La connexion utilise WebRTC via PeerJS. Le service public PeerJS Cloud sert à m
 Avec Node.js 18 ou ultérieur
 
     node tests/engine.test.mjs
+    node tests/session.test.mjs
 
-Les tests couvrent les règles, les tours, les bots et les GIFs. Pour vérifier le multijoueur, ouvrir le site dans deux navigateurs distincts, créer un salon dans le premier, rejoindre depuis le second et jouer quelques tours. Envoyer un message et un GIF dans les deux sens.
+Les tests couvrent les règles, les tours, les bots, les GIFs et un salon simulé. Pour vérifier la connexion réelle, ouvrir le site dans deux navigateurs distincts, créer un salon dans le premier, rejoindre depuis le second et jouer quelques tours. Envoyer un message et un GIF dans les deux sens.
