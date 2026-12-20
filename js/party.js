@@ -30,11 +30,11 @@ function send(){const i=$('pzChatInput'),v=i.value.trim();if(v){message('Moi',v)
 function toggleGifs(){const p=$('pzGifPanel');p.classList.toggle('open');if(!$('pzGifCats').children.length){gifCats.forEach((c,n)=>{const b=document.createElement('button');b.textContent=c.name;b.onclick=()=>{tab=n;renderGifs()};$('pzGifCats').append(b)})}renderGifs()}
 function renderGifs(){[...$('pzGifCats').children].forEach((b,n)=>b.classList.toggle('active',n===tab));const grid=$('pzGifGrid');grid.innerHTML='';gifCats[tab].ids.forEach(id=>{const img=document.createElement('img');img.loading='lazy';img.alt='GIF';img.src=base+id+'/200w.gif';img.onerror=()=>img.remove();img.onclick=()=>{message('Moi',base+id+'/giphy.gif',true);$('pzGifPanel').classList.remove('open')};grid.append(img)})}
 function botC4(){
- if(!solo||window.currentGame!=='connect'||window.c4Turn!==2||window.botBusy)return;
- window.botBusy=true;const board=window.c4Board,available=[];
+ if(!solo||currentGame!=='connect'||c4Turn!==2||window.botBusy)return;
+ window.botBusy=true;const board=c4Board,available=[];
  for(let c=0;c<7;c++){let r=5;while(r>=0&&board[r][c])r--;if(r>=0)available.push({c,r})}
  if(!available.length){window.botBusy=false;return}
- const wins=p=>available.find(({c,r})=>{board[r][c]=p;const ok=window.winAt(r,c,p);board[r][c]=0;return ok});
+ const wins=p=>available.find(({c,r})=>{board[r][c]=p;const ok=winAt(r,c,p);board[r][c]=0;return ok});
  let move=null;if($('pzLevel').value!=='easy')move=wins(2)||wins(1);
  if(!move)move=available.find(x=>x.c===3)||available[Math.floor(Math.random()*available.length)];
  setTimeout(()=>{originalDrop(move.c);const status=$('status');if(status)status.textContent='À TOI DE JOUER';const msg=$('msg');if(msg)msg.textContent='PLAYZONE BOT a joué. À toi de trouver la combinaison !';message('PLAYZONE BOT','À toi ! 😎');window.botBusy=false},550);
@@ -42,7 +42,7 @@ function botC4(){
 let originalDrop=null,originalUno=null,originalPool=null,originalPutt=null,originalOpen=null;
 function setup(){
  inject();
- if(typeof window.drop==='function'&&!originalDrop){originalDrop=window.drop;window.drop=function(c){originalDrop(c);if(solo&&window.currentGame==='connect'&&window.c4Turn===2)botC4()}}
+ if(typeof window.drop==='function'&&!originalDrop){originalDrop=window.drop;window.drop=function(c){originalDrop(c);if(solo&&currentGame==='connect'&&c4Turn===2)botC4()}}
  if(typeof window.unoAction==='function'&&!originalUno){originalUno=window.unoAction;window.unoAction=function(a){originalUno(a);if(solo){const status=$('status');if(status)status.textContent='PLAYZONE BOT JOUE…';message('PLAYZONE BOT','Je choisis ma carte… 🤔');setTimeout(()=>{if($('status'))$('status').textContent='À TOI — TON TOUR';if($('msg'))$('msg').textContent='Le bot a joué. À toi !';message('PLAYZONE BOT','À toi de jouer !')},750)}}}
  if(typeof window.poolShot==='function'&&!originalPool){originalPool=window.poolShot;window.poolShot=function(){originalPool();if(solo){setTimeout(()=>{if($('status'))$('status').textContent='À ton tour · Le bot vient de jouer';message('PLAYZONE BOT','Joli coup… je réponds 🎱')},500)}}}
  if(typeof window.putt==='function'&&!originalPutt){originalPutt=window.putt;window.putt=function(){originalPutt();if(solo)message('PLAYZONE BOT','Je tente de faire mieux ⛳')}}
