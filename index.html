@@ -23,6 +23,7 @@
 @media(max-width:900px){.shell{padding:0 22px}.games{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1fr .8fr}.hero-art{height:280px}.bottom-grid{grid-template-columns:1fr}}
 @media(max-width:620px){.shell{padding:0 16px}.topbar{height:68px}.nav{display:none}.hero{grid-template-columns:1fr;padding:34px 0 28px;gap:22px}h1{font-size:49px;letter-spacing:-2.8px}.hero-art{height:205px}.orb{width:80px;height:80px;font-size:25px}.games{grid-template-columns:repeat(2,1fr);gap:10px}.game-art{height:125px}.game-icon{font-size:44px}.game-info{padding:12px}.game-info h3{font-size:14px}.section-head h2{font-size:21px}.profile span{display:none}.bottom-grid{margin:26px 0 40px}.room-panel,.social-panel{padding:19px}.overlay{padding:12px}.game-window{min-height:calc(100vh - 24px)}.game-stage{padding:14px;min-height:400px}.uno-table{min-height:210px;padding:20px 8px;gap:10px}.uno-card{width:58px;height:88px;font-size:23px}.pool-table{border-width:11px}.ball{width:19px;height:19px}.c4{gap:4px;padding:8px}.c4 button{width:9vw;height:9vw}.footer{font-size:9px}}
 </style>
+<link rel="stylesheet" href="css/party.css">
 </head>
 <body>
 <div class="shell">
@@ -64,4 +65,5 @@ function joinRoom(){let code=$('#roomCode').value.trim();$('#roomNote').textCont
 $('#roomCode').addEventListener('input',e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,''));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGame()});
 </script>
+<script src="js/party.js"></script>
 </body></html>
