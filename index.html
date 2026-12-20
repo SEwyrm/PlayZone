@@ -22,13 +22,33 @@
 .golf-course{width:min(100%,650px);aspect-ratio:1.65;border-radius:45% 45% 42% 42%;background:radial-gradient(ellipse at 48% 50%,#7ba951 0 36%,#477b42 37% 65%,#315c38 66%);border:12px solid #715034;position:relative;overflow:hidden}.golf-hole{position:absolute;right:17%;top:45%;width:23px;height:23px;border-radius:50%;background:#10140f;box-shadow:0 0 0 3px #d9e8c1}.flag{position:absolute;right:20%;top:19%;height:65px;border-left:3px solid white}.flag:after{content:'';position:absolute;top:0;left:0;border-top:12px solid #ff765e;border-right:23px solid transparent}.golf-ball{position:absolute;left:18%;top:49%;width:18px;height:18px;border-radius:50%;background:white;box-shadow:0 2px 4px #0008}
 @media(max-width:900px){.shell{padding:0 22px}.games{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1fr .8fr}.hero-art{height:280px}.bottom-grid{grid-template-columns:1fr}}
 @media(max-width:620px){.shell{padding:0 16px}.topbar{height:68px}.nav{display:none}.hero{grid-template-columns:1fr;padding:34px 0 28px;gap:22px}h1{font-size:49px;letter-spacing:-2.8px}.hero-art{height:205px}.orb{width:80px;height:80px;font-size:25px}.games{grid-template-columns:repeat(2,1fr);gap:10px}.game-art{height:125px}.game-icon{font-size:44px}.game-info{padding:12px}.game-info h3{font-size:14px}.section-head h2{font-size:21px}.profile span{display:none}.bottom-grid{margin:26px 0 40px}.room-panel,.social-panel{padding:19px}.overlay{padding:12px}.game-window{min-height:calc(100vh - 24px)}.game-stage{padding:14px;min-height:400px}.uno-table{min-height:210px;padding:20px 8px;gap:10px}.uno-card{width:58px;height:88px;font-size:23px}.pool-table{border-width:11px}.ball{width:19px;height:19px}.c4{gap:4px;padding:8px}.c4 button{width:9vw;height:9vw}.footer{font-size:9px}}
+
+/* Accueil : choix du mode de jeu */
+.home-choices{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:38px 0 30px}
+.choice-card{position:relative;min-height:218px;text-align:left;overflow:hidden;border:1px solid #ffffff18;border-radius:20px;padding:27px 29px;background:#171e15;color:#f3f5ef;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;transition:transform .22s,border-color .22s,box-shadow .22s}
+.choice-card:hover{transform:translateY(-4px);border-color:#c8f16999;box-shadow:0 18px 42px #0004}
+.choice-together{background:radial-gradient(circle at 90% 15%,#52643b55,transparent 42%),linear-gradient(125deg,#202a1c,#151b14)}
+.choice-solo{background:radial-gradient(circle at 90% 15%,#c8f1692b,transparent 42%),linear-gradient(125deg,#26331e,#151b14)}
+.choice-overline{font:10px 'DM Mono';letter-spacing:1.6px;color:#c8f169;margin-bottom:13px}
+.choice-title{font:800 clamp(25px,3vw,36px)/1.1 Manrope;letter-spacing:-1.3px}
+.choice-desc{font-size:13px;color:#aab2a4;max-width:330px;line-height:1.55;margin-top:10px}
+.choice-action{margin-top:auto;padding-top:21px;font-size:12px;font-weight:800;color:#dce7d2}.choice-action b{color:#c8f169;margin-left:8px}
+.choice-symbol{position:absolute;right:26px;top:24px;font-size:66px;line-height:1;color:#c8f16922;font-weight:800;pointer-events:none}
+@media(max-width:650px){.home-choices{grid-template-columns:1fr;gap:12px;padding:24px 0}.choice-card{min-height:180px;padding:22px}}
 </style>
 <link rel="stylesheet" href="css/party.css">
 </head>
 <body>
 <div class="shell">
 <header class="topbar"><a class="brand" href="#"><span class="brandmark">P</span><span>PLAY<span>ZONE</span></span></a><nav class="nav"><a href="#games">Les jeux</a><a href="#rooms">Salons privés</a><a href="#friends">Amis</a></nav><div class="profile"><div class="avatar">J</div><span>Joueur invité</span></div></header>
-<section class="hero"><div><div class="eyebrow">LE TERRAIN DE JEU DE TON GROUPE</div><h1>On se retrouve<br>autour d'une <em>partie.</em></h1><p>Un seul endroit pour lancer une partie, retrouver tes amis et partager la revanche. Choisis ton jeu, crée un salon et que le meilleur gagne.</p><div class="hero-actions"><button class="btn primary" onclick="document.querySelector('#games').scrollIntoView({behavior:'smooth'})">Découvrir les jeux ↗</button><button class="btn secondary" onclick="document.querySelector('#rooms').scrollIntoView({behavior:'smooth'})">Rejoindre un salon</button></div></div><div class="hero-art"><div class="pitch"></div><div class="orb"></div><div class="art-tag">PLAY TOGETHER</div><div class="art-label">01 / TON GROUPE. TES RÈGLES. TES PARTIES.</div></div></section>
+<section class="home-choices">
+ <button class="choice-card choice-together" onclick="document.querySelector('#rooms').scrollIntoView({behavior:'smooth'})">
+  <span class="choice-overline">AVEC TES AMIS</span><span class="choice-title">Jouer ensemble</span><span class="choice-desc">Crée un salon privé ou rejoins tes amis avec un code.</span><span class="choice-action">Créer / rejoindre un salon <b>↗</b></span><span class="choice-symbol">♧</span>
+ </button>
+ <button class="choice-card choice-solo" onclick="window.playzoneSolo=true;document.querySelector('#games').scrollIntoView({behavior:'smooth'})">
+  <span class="choice-overline">À TON RYTHME</span><span class="choice-title">Joue solo</span><span class="choice-desc">Lance une partie contre le bot, quand tu veux.</span><span class="choice-action">Choisir un jeu <b>↗</b></span><span class="choice-symbol">◉</span>
+ </button>
+</section>
 <section id="games"><div class="section-head"><div><div class="eyebrow">LA SÉLECTION</div><h2>Choisis ton jeu.</h2><p>Cinq univers, cinq façons de prendre ta revanche.</p></div><div class="count">05 JEUX DISPONIBLES</div></div>
 <div class="games">
 <article class="game-card" onclick="openGame('uno')"><div class="game-art uno"><span class="art-chip">CARTES</span><span class="game-icon">🃏</span></div><div class="game-info"><h3>UNO</h3><p>Les alliances changent. Les +4 aussi.</p><div class="game-foot"><span>2–4 JOUEURS</span><span class="arrow">↗</span></div></div></article>
