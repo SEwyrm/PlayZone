@@ -1,0 +1,29 @@
+/* PLAYZONE party UI */
+.game-window{display:grid!important;grid-template-columns:minmax(0,1fr) 310px;grid-template-rows:auto auto minmax(0,1fr);column-gap:18px}
+.game-top{grid-column:1/-1}
+.pz-toolbar{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #ffffff18}
+.pz-toolbar button,.pz-toolbar select{border:1px solid #3b4935;background:#1b2419;color:#edf2e8;border-radius:10px;padding:9px 12px;font-size:12px}
+.pz-toolbar button.active{background:#c8f169;color:#15200d;border-color:#c8f169;font-weight:800}
+.pz-toolbar .hint{font:10px 'DM Mono';color:#9ba596}
+.game-body{grid-column:1;grid-row:3;min-width:0;padding:16px 0}
+.game-stage{max-width:none;width:100%}
+.pz-chat{grid-column:2;grid-row:3;align-self:stretch;min-height:440px;margin:16px 0;background:#151b14;border:1px solid #ffffff17;border-radius:18px;display:flex;flex-direction:column;overflow:hidden}
+.pz-chat-head{padding:15px;border-bottom:1px solid #ffffff12;display:flex;justify-content:space-between;align-items:center}
+.pz-chat-head strong{font:700 13px Manrope}.pz-chat-head small{font:9px 'DM Mono';color:#9ba596}
+.pz-chat-messages{padding:13px;display:flex;flex-direction:column;gap:9px;overflow:auto;flex:1;max-height:430px}
+.pz-msg{max-width:92%;background:#222b20;border:1px solid #ffffff0d;border-radius:12px;padding:9px 11px;font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+.pz-msg.me{align-self:flex-end;background:#293b20;border-color:#c8f16933}
+.pz-msg b{display:block;color:#c8f169;font:10px 'DM Mono';margin-bottom:4px}
+.pz-msg img{display:block;width:100%;max-width:190px;max-height:130px;object-fit:cover;border-radius:8px}
+.pz-compose{padding:10px;border-top:1px solid #ffffff12;display:flex;gap:6px}
+.pz-compose input{min-width:0;flex:1;background:#0f140e;border:1px solid #354131;border-radius:9px;padding:10px;color:#fff;font-size:12px;outline:none}
+.pz-compose button,.pz-gif-toggle{border:1px solid #44523c;background:#273323;color:#c8f169;border-radius:9px;padding:0 11px;font-weight:800}
+.pz-gif-panel{padding:10px;border-top:1px solid #ffffff12;display:none}.pz-gif-panel.open{display:block}
+.pz-gif-cats{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.pz-gif-cats button{background:#222b20;border:1px solid #3a4934;color:#c7d0c0;border-radius:20px;padding:5px 8px;font-size:10px}
+.pz-gif-cats button.active{background:#c8f169;color:#15200d}
+.pz-gif-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-height:155px;overflow:auto}
+.pz-gif-grid img{width:100%;height:62px;object-fit:cover;border-radius:7px;cursor:pointer;background:#293226}
+.pz-chat-note{padding:0 12px 10px;color:#75806e;font:9px 'DM Mono';line-height:1.4}
+@media(max-width:850px){.game-window{display:flex!important}.pz-chat{min-height:290px;margin:0 0 16px}.pz-chat-messages{max-height:220px}.game-stage{min-height:390px}}
+@media(max-width:520px){.pz-toolbar button,.pz-toolbar select{padding:8px;font-size:11px}.pz-chat{min-height:270px}.game-stage{padding:12px;min-height:360px}}
